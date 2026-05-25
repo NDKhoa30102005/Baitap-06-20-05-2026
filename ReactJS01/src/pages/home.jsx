@@ -4,6 +4,12 @@ import FilterBar from '../components/FilterBar';
 import ProductCard from '../components/ProductCard';
 import { formatCurrency } from '../data/products';
 import { getProductsApi } from '../util/api';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination } from 'swiper/modules';
+
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 
 const HomePage = () => {
   const { auth, logout } = useContext(AuthContext);
@@ -19,28 +25,52 @@ const HomePage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [filteredMeta, setFilteredMeta] = useState({ totalPages: 1, currentPage: 1, totalItems: 0, pageSize: 4 });
 
+  const [topSoldProducts, setTopSoldProducts] = useState([]);
+  const [topViewsProducts, setTopViewsProducts] = useState([]);
+  const [isTopSoldLoading, setIsTopSoldLoading] = useState(true);
+  const [isTopViewsLoading, setIsTopViewsLoading] = useState(true);
+
   const pageSize = 4;
 
   useEffect(() => {
-    const loadProducts = async () => {
+    const loadInitialData = async () => {
       try {
-        const data = await getProductsApi();
-        // Validate response has items array (not an error message object)
-        if (data && Array.isArray(data.items)) {
-          setCatalogResponse(data);
+        const [catalogData, soldData, viewsData] = await Promise.all([
+          getProductsApi(),
+          getProductsApi({ limit: 10, sort: 'sold_desc' }),
+          getProductsApi({ limit: 10, sort: 'views_desc' })
+        ]);
+
+        if (catalogData && Array.isArray(catalogData.items)) {
+          setCatalogResponse(catalogData);
         } else {
-          console.warn('Products API returned unexpected data:', data);
           setCatalogResponse({ items: [] });
         }
+
+        if (soldData && Array.isArray(soldData.items)) {
+          setTopSoldProducts(soldData.items);
+        } else {
+          setTopSoldProducts([]);
+        }
+
+        if (viewsData && Array.isArray(viewsData.items)) {
+          setTopViewsProducts(viewsData.items);
+        } else {
+          setTopViewsProducts([]);
+        }
       } catch (error) {
-        console.error('Failed to load products from MongoDB API.', error);
+        console.error('Failed to load initial data from MongoDB API.', error);
         setCatalogResponse({ items: [] });
+        setTopSoldProducts([]);
+        setTopViewsProducts([]);
       } finally {
         setIsCatalogLoading(false);
+        setIsTopSoldLoading(false);
+        setIsTopViewsLoading(false);
       }
     };
 
-    loadProducts();
+    loadInitialData();
   }, []);
 
   const products = useMemo(() => (Array.isArray(catalogResponse?.items) ? catalogResponse.items : []), [catalogResponse]);
@@ -99,10 +129,6 @@ const HomePage = () => {
 
     return [];
   }, [filteredResponse]);
-
-  const latestProducts = useMemo(() => [...products].sort((left, right) => new Date(right.createdAt) - new Date(left.createdAt)).slice(0, 4), [products]);
-  const bestSellerProducts = useMemo(() => [...products].sort((left, right) => right.sold - left.sold).slice(0, 4), [products]);
-
   const handleLogout = () => {
     logout();
   };
@@ -296,43 +322,87 @@ const HomePage = () => {
           </div>
         </section>
 
-        <section id="new-arrivals" className="space-y-5">
+        <section id="best-sellers" className="space-y-5">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-sm uppercase tracking-[0.35em] text-cyan-300">Danh sách sản phẩm mới nhất</p>
-              <h3 className="mt-2 text-2xl font-bold text-white">New arrivals</h3>
+              <p className="text-sm uppercase tracking-[0.35em] text-amber-300">Xu hướng mua sắm</p>
+              <h3 className="mt-2 text-2xl font-bold text-white">Top 10 bán chạy nhất</h3>
             </div>
-            <p className="text-sm text-slate-400">Cập nhật theo bộ sưu tập mới của shop.</p>
+            <p className="text-sm text-slate-400">Những mẫu sản phẩm được ưa chuộng và bán chạy nhất.</p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {isCatalogLoading ? (
-              <div className="col-span-full rounded-[2rem] border border-dashed border-white/15 bg-white/5 p-10 text-center text-slate-300">
+          <div className="relative">
+            {isTopSoldLoading ? (
+              <div className="rounded-[2rem] border border-dashed border-white/15 bg-white/5 p-10 text-center text-slate-300">
                 Đang tải dữ liệu từ MongoDB...
               </div>
-            ) : latestProducts.length > 0 ? latestProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            )) : (
-              <div className="col-span-full rounded-[2rem] border border-dashed border-white/15 bg-white/5 p-10 text-center text-slate-300">
-                Chưa có dữ liệu sản phẩm trong database.
+            ) : topSoldProducts.length > 0 ? (
+              <Swiper
+                modules={[Navigation, Pagination]}
+                navigation
+                pagination={{ clickable: true }}
+                spaceBetween={20}
+                slidesPerView={1}
+                breakpoints={{
+                  640: { slidesPerView: 2, spaceBetween: 20 },
+                  1024: { slidesPerView: 3, spaceBetween: 20 },
+                  1280: { slidesPerView: 4, spaceBetween: 20 }
+                }}
+                className="home-products-swiper !pb-12"
+              >
+                {topSoldProducts.map((product) => (
+                  <SwiperSlide key={product.id}>
+                    <ProductCard product={product} />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            ) : (
+              <div className="rounded-[2rem] border border-dashed border-white/15 bg-white/5 p-10 text-center text-slate-300">
+                Chưa có dữ liệu sản phẩm bán chạy.
               </div>
             )}
           </div>
         </section>
 
-        <section id="best-sellers" className="space-y-5 pb-4">
+        <section id="most-viewed" className="space-y-5 pb-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-sm uppercase tracking-[0.35em] text-amber-300">Danh sách sản phẩm bán chạy nhất</p>
-              <h3 className="mt-2 text-2xl font-bold text-white">Best sellers</h3>
+              <p className="text-sm uppercase tracking-[0.35em] text-cyan-300">Được quan tâm nhiều nhất</p>
+              <h3 className="mt-2 text-2xl font-bold text-white">Top 10 xem nhiều nhất</h3>
             </div>
-            <p className="text-sm text-slate-400">Những mẫu có số lượng bán tốt nhất trong cửa hàng.</p>
+            <p className="text-sm text-slate-400">Những sản phẩm thu hút lượt xem và quan tâm lớn từ khách hàng.</p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {bestSellerProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+          <div className="relative">
+            {isTopViewsLoading ? (
+              <div className="rounded-[2rem] border border-dashed border-white/15 bg-white/5 p-10 text-center text-slate-300">
+                Đang tải dữ liệu từ MongoDB...
+              </div>
+            ) : topViewsProducts.length > 0 ? (
+              <Swiper
+                modules={[Navigation, Pagination]}
+                navigation
+                pagination={{ clickable: true }}
+                spaceBetween={20}
+                slidesPerView={1}
+                breakpoints={{
+                  640: { slidesPerView: 2, spaceBetween: 20 },
+                  1024: { slidesPerView: 3, spaceBetween: 20 },
+                  1280: { slidesPerView: 4, spaceBetween: 20 }
+                }}
+                className="home-products-swiper !pb-12"
+              >
+                {topViewsProducts.map((product) => (
+                  <SwiperSlide key={product.id}>
+                    <ProductCard product={product} />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            ) : (
+              <div className="rounded-[2rem] border border-dashed border-white/15 bg-white/5 p-10 text-center text-slate-300">
+                Chưa có dữ liệu sản phẩm xem nhiều nhất.
+              </div>
+            )}
           </div>
         </section>
       </div>

@@ -4,7 +4,7 @@ import { AuthContext } from './context/auth.context';
 
 const navLinks = [
   { label: 'Trang chủ', to: '/' },
-  { label: 'Sản phẩm mới', to: '/#new-arrivals' },
+  { label: 'Sản phẩm', to: '/products' },
   { label: 'Bán chạy', to: '/#best-sellers' }
 ];
 

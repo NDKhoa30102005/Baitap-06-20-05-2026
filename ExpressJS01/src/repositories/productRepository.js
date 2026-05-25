@@ -9,6 +9,7 @@ const productSeedData = [
     category: 'Sơ mi',
     stock: 18,
     sold: 124,
+    views: 950,
     isNewProduct: true,
     isBestSeller: true,
     description: 'Chất linen mát, form đứng, phù hợp đi làm và hẹn hò cuối tuần.',
@@ -26,6 +27,7 @@ const productSeedData = [
     category: 'Polo',
     stock: 32,
     sold: 201,
+    views: 1200,
     isNewProduct: false,
     isBestSeller: true,
     description: 'Bề mặt pique thoáng khí, cổ bo chắc chắn, giữ form tốt sau nhiều lần giặt.',
@@ -42,6 +44,7 @@ const productSeedData = [
     category: 'Quần jean',
     stock: 24,
     sold: 168,
+    views: 840,
     isNewProduct: true,
     isBestSeller: false,
     description: 'Wash xanh đậm, dáng thẳng hiện đại, dễ phối với sneaker hoặc boots.',
@@ -58,6 +61,7 @@ const productSeedData = [
     category: 'Quần tây',
     stock: 15,
     sold: 94,
+    views: 760,
     isNewProduct: false,
     isBestSeller: false,
     description: 'Ống đứng, chất vải có độ rủ đẹp, hợp môi trường văn phòng lịch sự.',
@@ -74,6 +78,7 @@ const productSeedData = [
     category: 'Áo khoác',
     stock: 12,
     sold: 77,
+    views: 1100,
     isNewProduct: true,
     isBestSeller: false,
     description: 'Lớp ngoài chống gió nhẹ, dáng bomber thể thao, hợp phong cách streetwear.',
@@ -90,6 +95,7 @@ const productSeedData = [
     category: 'Áo thun',
     stock: 40,
     sold: 248,
+    views: 1350,
     isNewProduct: false,
     isBestSeller: true,
     description: 'Vải cotton dày vừa, bề mặt mịn, là món đồ nền tủ đồ nam giới nên có.',
@@ -106,6 +112,7 @@ const productSeedData = [
     category: 'Áo thun',
     stock: 50,
     sold: 180,
+    views: 1680,
     isNewProduct: true,
     isBestSeller: true,
     description: 'Thiết kế oversize cá tính, chất cotton 100% co giãn tốt, mát mẻ năng động.',
@@ -122,6 +129,7 @@ const productSeedData = [
     category: 'Phụ kiện',
     stock: 15,
     sold: 40,
+    views: 620,
     isNewProduct: false,
     isBestSeller: false,
     description: 'Vải da saffiano cao cấp chống trầy xước, thiết kế nhiều ngăn đựng tiện lợi.',
@@ -138,13 +146,14 @@ const productSeedData = [
     category: 'Phụ kiện',
     stock: 20,
     sold: 65,
+    views: 890,
     isNewProduct: true,
     isBestSeller: false,
     description: 'Chất liệu da bò tự nhiên 100%, khoá kim loại không gỉ, bền bỉ theo thời gian.',
     createdAt: '2026-05-25T09:00:00.000Z',
     images: [
-      'https://images.unsplash.com/photo-1624222247344-550fb8ecf7db?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80'
     ]
   },
   {
@@ -154,6 +163,7 @@ const productSeedData = [
     category: 'Quần short',
     stock: 35,
     sold: 150,
+    views: 920,
     isNewProduct: false,
     isBestSeller: true,
     description: 'Chất kaki dày dặn có co giãn nhẹ, thích hợp mặc ở nhà hoặc đi dạo phố.',
@@ -170,6 +180,7 @@ const productSeedData = [
     category: 'Áo khoác',
     stock: 22,
     sold: 90,
+    views: 750,
     isNewProduct: true,
     isBestSeller: false,
     description: 'Chất vải dù chống nước nhẹ và cản gió cực tốt, thiết kế mũ trùm tháo rời.',
@@ -186,6 +197,7 @@ const productSeedData = [
     category: 'Phụ kiện',
     stock: 25,
     sold: 80,
+    views: 1420,
     isNewProduct: false,
     isBestSeller: true,
     description: 'Gọng kính Acetate bóng bẩy chắc chắn, tròng kính chống hoàn toàn tia UV400 bảo vệ mắt.',
@@ -193,6 +205,57 @@ const productSeedData = [
     images: [
       'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=80'
+    ]
+  },
+  {
+    slug: 'ao-vest-blazer-lich-lam',
+    name: 'Áo vest Blazer lịch lãm',
+    price: 1250000,
+    category: 'Áo khoác',
+    stock: 12,
+    sold: 45,
+    views: 1850,
+    isNewProduct: true,
+    isBestSeller: true,
+    description: 'Chất liệu vải cao cấp, phom đứng chuẩn chỉnh, tạo vẻ ngoài chuyên nghiệp và sang trọng.',
+    createdAt: '2026-05-27T09:00:00.000Z',
+    images: [
+      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=900&q=80'
+    ]
+  },
+  {
+    slug: 'giay-sneaker-retro',
+    name: 'Giày Sneaker phong cách Retro',
+    price: 899000,
+    category: 'Phụ kiện',
+    stock: 18,
+    sold: 112,
+    views: 2100,
+    isNewProduct: true,
+    isBestSeller: true,
+    description: 'Dáng giày cổ điển năng động, đế cao su êm chân chống trơn trượt hiệu quả.',
+    createdAt: '2026-05-28T09:00:00.000Z',
+    images: [
+      'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=900&q=80'
+    ]
+  },
+  {
+    slug: 'quan-jogger-kaki-nam',
+    name: 'Quần Jogger Kaki nam',
+    price: 399000,
+    category: 'Quần tây',
+    stock: 30,
+    sold: 145,
+    views: 980,
+    isNewProduct: false,
+    isBestSeller: false,
+    description: 'Cạp thun co giãn thoải mái, gấu quần bo trẻ trung, chất kaki cực bền.',
+    createdAt: '2026-05-20T09:00:00.000Z',
+    images: [
+      'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=900&q=80'
     ]
   }
 ];
@@ -232,6 +295,7 @@ const toPlainProduct = (product) => {
     category: plain.category,
     stock: plain.stock,
     sold: plain.sold,
+    views: plain.views || 0,
     isNew: Boolean(plain.isNewProduct),
     isBestSeller: Boolean(plain.isBestSeller),
     description: plain.description,
@@ -250,7 +314,7 @@ const seedProductsIfEmpty = async () => {
   });
 
   const totalProducts = await Product.countDocuments();
-  if (totalProducts < 12 || hasOldProducts) {
+  if (totalProducts < 15 || hasOldProducts) {
     console.log(">>> Found old, generic or incomplete product list in database, cleaning up...");
     await Product.deleteMany({});
     console.log(">>> Cleared old products collection.");
@@ -318,6 +382,8 @@ const filterProducts = (products, query = {}) => {
     result = [...result].sort((left, right) => right.price - left.price);
   } else if (sort === 'sold_desc') {
     result = [...result].sort((left, right) => right.sold - left.sold);
+  } else if (sort === 'views_desc') {
+    result = [...result].sort((left, right) => right.views - left.views);
   } else {
     result = [...result].sort((left, right) => new Date(right.createdAt) - new Date(left.createdAt));
   }

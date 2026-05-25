@@ -10,12 +10,13 @@ const FilterBar = ({
   showBestSellerOnly,
   onShowBestSellerOnlyChange,
   categories,
-  onResetFilters
+  onResetFilters,
+  isVertical = false
 }) => {
   return (
     <section className="rounded-[2rem] border border-white/10 bg-slate-900/80 p-5 shadow-2xl shadow-slate-950/40 backdrop-blur">
-      <div className="grid gap-4 lg:grid-cols-4">
-        <label className="space-y-2 lg:col-span-2">
+      <div className={isVertical ? "flex flex-col gap-4" : "grid gap-4 lg:grid-cols-4"}>
+        <label className={`space-y-2 ${isVertical ? "" : "lg:col-span-2"}`}>
           <span className="text-sm font-medium text-slate-300">Tìm theo tên sản phẩm</span>
           <input
             value={searchText}
@@ -56,11 +57,11 @@ const FilterBar = ({
         </label>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+      <div className={`mt-4 flex ${isVertical ? "flex-col" : "flex-wrap"} gap-3`}>
         <button
           type="button"
           onClick={() => onShowNewOnlyChange(!showNewOnly)}
-          className={`rounded-full px-4 py-2 text-sm font-semibold transition ${showNewOnly ? 'bg-cyan-400 text-slate-950' : 'border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'}`}
+          className={`rounded-full px-4 py-2 text-sm font-semibold transition ${isVertical ? "w-full text-center" : ""} ${showNewOnly ? 'bg-cyan-400 text-slate-950' : 'border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'}`}
         >
           {showNewOnly ? 'Đang lọc: Sản phẩm mới' : 'Lọc sản phẩm mới'}
         </button>
@@ -68,7 +69,7 @@ const FilterBar = ({
         <button
           type="button"
           onClick={() => onShowBestSellerOnlyChange(!showBestSellerOnly)}
-          className={`rounded-full px-4 py-2 text-sm font-semibold transition ${showBestSellerOnly ? 'bg-amber-400 text-slate-950' : 'border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'}`}
+          className={`rounded-full px-4 py-2 text-sm font-semibold transition ${isVertical ? "w-full text-center" : ""} ${showBestSellerOnly ? 'bg-amber-400 text-slate-950' : 'border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'}`}
         >
           {showBestSellerOnly ? 'Đang lọc: Bán chạy' : 'Lọc bán chạy'}
         </button>
@@ -76,7 +77,7 @@ const FilterBar = ({
         <button
           type="button"
           onClick={onResetFilters}
-          className="rounded-full border border-white/10 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
+          className={`rounded-full border border-white/10 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white ${isVertical ? "w-full text-center" : ""}`}
         >
           Xóa bộ lọc
         </button>

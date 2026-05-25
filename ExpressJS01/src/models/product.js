@@ -8,6 +8,7 @@ const productSchema = new mongoose.Schema(
     category: { type: String, required: true, index: true },
     stock: { type: Number, required: true, default: 0 },
     sold: { type: Number, required: true, default: 0 },
+    views: { type: Number, default: 0, index: true },
     isNewProduct: { type: Boolean, default: false, index: true },
     isBestSeller: { type: Boolean, default: false, index: true },
     description: { type: String, default: '' },

@@ -34,6 +34,11 @@ app.use('/v1/api', apiRoutes);
     await connection();
     await seedUsersIfEmpty();
     await seedProductsIfEmpty();
+    
+    // Khởi chạy cron job tự động xác nhận đơn
+    const { initOrderCron } = require('./cron/orderCron');
+    initOrderCron();
+
     //lắng nghe port trong env
     app.listen(port, () => {
       console.log(`Backend Nodejs App listening on port ${port}`)

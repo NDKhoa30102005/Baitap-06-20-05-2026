@@ -37,9 +37,10 @@ const LoginPage = () => {
         setAuth({
           isAuthenticated: true,
           user: {
+            id: res?.user?.id ?? '',
             email: res?.user?.email ?? '',
             name: res?.user?.name ?? '',
-            role: 'Member'
+            role: res?.user?.role ?? 'Member'
           }
         });
         navigate('/', { replace: true });

@@ -1,7 +1,8 @@
 require('dotenv').config();
 const jwt = require('jsonwebtoken');
+const User = require('../models/user');
 
-const auth = (req, res, next) => {
+const auth = async (req, res, next) => {
   const white_lists = ["/", "/register", "/login"];
   if (white_lists.find(item => "/v1/api" + item === req.originalUrl)) {
     next();
@@ -13,11 +14,21 @@ const auth = (req, res, next) => {
       try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
         req.user = {
+          id: decoded.id,
           email: decoded.email,
           name: decoded.name,
           role: decoded.role,
           createdby: "hoidanit"
         }
+
+        // Fallback for older tokens that do not contain user ID
+        if (!req.user.id && req.user.email) {
+          const dbUser = await User.findOne({ email: req.user.email });
+          if (dbUser) {
+            req.user.id = dbUser._id.toString();
+          }
+        }
+
         console.log(">>> check token: ", decoded)
         next();
       } catch (error) {

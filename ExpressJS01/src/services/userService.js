@@ -52,6 +52,7 @@ const loginService = async (email1, password) => {
     }
     //create an access token
     const payload = {
+      id: user._id,
       email: user.email,
       name: user.name,
       role: user.role
@@ -68,6 +69,7 @@ const loginService = async (email1, password) => {
       EC: 0,
       access_token,
       user: {
+        id: user._id,
         email: user.email,
         name: user.name,
         role: user.role

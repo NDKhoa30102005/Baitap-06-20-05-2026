@@ -15,6 +15,13 @@ import { AuthWrapper } from './components/context/auth.context.jsx'
 import ProductDetailPage from './pages/ProductDetail.jsx'
 import ProductsPage from './pages/ProductsPage.jsx'
 
+// Import new page components
+import CartPage from './pages/CartPage.jsx'
+import CheckoutPage from './pages/CheckoutPage.jsx'
+import OrderHistoryPage from './pages/OrderHistoryPage.jsx'
+import OrderDetailPage from './pages/OrderDetailPage.jsx'
+import SellerDashboardPage from './pages/SellerDashboardPage.jsx'
+
 const router = createBrowserRouter([
   {
     path: '/',
@@ -35,6 +42,26 @@ const router = createBrowserRouter([
       {
         path: 'user',
         element: <UserPage />
+      },
+      {
+        path: 'cart',
+        element: <CartPage />
+      },
+      {
+        path: 'checkout',
+        element: <CheckoutPage />
+      },
+      {
+        path: 'orders',
+        element: <OrderHistoryPage />
+      },
+      {
+        path: 'order/:orderId',
+        element: <OrderDetailPage />
+      },
+      {
+        path: 'seller',
+        element: <SellerDashboardPage />
       }
     ]
   },

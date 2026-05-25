@@ -16,8 +16,8 @@ const productSeedData = [
     createdAt: '2026-05-18T09:00:00.000Z',
     images: [
       'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=900&q=80'
     ]
   },
   {
@@ -33,8 +33,8 @@ const productSeedData = [
     description: 'Bề mặt pique thoáng khí, cổ bo chắc chắn, giữ form tốt sau nhiều lần giặt.',
     createdAt: '2026-05-12T09:00:00.000Z',
     images: [
-      'https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1611312449412-6cefac5dc3e4?auto=format&fit=crop&w=900&q=80'
     ]
   },
   {
@@ -50,8 +50,8 @@ const productSeedData = [
     description: 'Wash xanh đậm, dáng thẳng hiện đại, dễ phối với sneaker hoặc boots.',
     createdAt: '2026-05-22T09:00:00.000Z',
     images: [
-      'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1582552938357-32b906df43cd?auto=format&fit=crop&w=900&q=80'
     ]
   },
   {
@@ -67,8 +67,8 @@ const productSeedData = [
     description: 'Ống đứng, chất vải có độ rủ đẹp, hợp môi trường văn phòng lịch sự.',
     createdAt: '2026-05-10T09:00:00.000Z',
     images: [
-      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=900&q=80'
     ]
   },
   {
@@ -84,8 +84,8 @@ const productSeedData = [
     description: 'Lớp ngoài chống gió nhẹ, dáng bomber thể thao, hợp phong cách streetwear.',
     createdAt: '2026-05-23T09:00:00.000Z',
     images: [
-      'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1548883354-7622d03aca27?auto=format&fit=crop&w=900&q=80'
     ]
   },
   {
@@ -101,8 +101,8 @@ const productSeedData = [
     description: 'Vải cotton dày vừa, bề mặt mịn, là món đồ nền tủ đồ nam giới nên có.',
     createdAt: '2026-05-15T09:00:00.000Z',
     images: [
-      'https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=80'
     ]
   },
   {
@@ -118,8 +118,8 @@ const productSeedData = [
     description: 'Thiết kế oversize cá tính, chất cotton 100% co giãn tốt, mát mẻ năng động.',
     createdAt: '2026-05-24T09:00:00.000Z',
     images: [
-      'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=900&q=80'
     ]
   },
   {
@@ -170,7 +170,7 @@ const productSeedData = [
     createdAt: '2026-05-13T09:00:00.000Z',
     images: [
       'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1565041712172-67592f717e12?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80'
     ]
   },
   {
@@ -203,7 +203,7 @@ const productSeedData = [
     description: 'Gọng kính Acetate bóng bẩy chắc chắn, tròng kính chống hoàn toàn tia UV400 bảo vệ mắt.',
     createdAt: '2026-05-16T09:00:00.000Z',
     images: [
-      'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=80'
     ]
   },
@@ -313,9 +313,14 @@ const seedProductsIfEmpty = async () => {
     ]
   });
 
+  const hasCorrectPoloImage = await Product.findOne({
+    slug: 'ao-polo-pique-premium',
+    images: 'https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=900&q=80'
+  });
+
   const totalProducts = await Product.countDocuments();
-  if (totalProducts < 15 || hasOldProducts) {
-    console.log(">>> Found old, generic or incomplete product list in database, cleaning up...");
+  if (totalProducts < 15 || hasOldProducts || !hasCorrectPoloImage) {
+    console.log(">>> Found old, generic or outdated product images, cleaning up...");
     await Product.deleteMany({});
     console.log(">>> Cleared old products collection.");
   }

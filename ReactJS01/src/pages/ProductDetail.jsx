@@ -14,7 +14,8 @@ import {
 } from '@ant-design/icons';
 import ProductCard from '../components/ProductCard';
 import { formatCurrency } from '../data/products';
-import { getProductApi, getProductsApi } from '../util/api';
+import { getProductApi, getProductsApi, addToCartApi } from '../util/api';
+import { notification } from 'antd';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -43,6 +44,37 @@ const ProductDetailPage = () => {
   const [swiperRef, setSwiperRef] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedColor, setSelectedColor] = useState(0);
+  const [isAdding, setIsAdding] = useState(false);
+
+  const handleAddToCart = async () => {
+    if (isOutOfStock || isAdding) return;
+    setIsAdding(true);
+    try {
+      const colors = ['Đỏ', 'Đen', 'Xanh'];
+      const colorName = colors[selectedColor] || 'Đen';
+      const res = await addToCartApi(product.id || product._id, quantity, colorName);
+      if (res && res.EC === 0) {
+        notification.success({
+          message: 'Thêm giỏ hàng',
+          description: `Đã thêm ${quantity} sản phẩm màu ${colorName} vào giỏ hàng.`
+        });
+        window.dispatchEvent(new Event('cartUpdate'));
+      } else {
+        notification.error({
+          message: 'Thêm giỏ hàng thất bại',
+          description: res?.EM || 'Không thể thêm sản phẩm.'
+        });
+      }
+    } catch (error) {
+      console.error(error);
+      notification.error({
+        message: 'Lỗi giỏ hàng',
+        description: error?.EM || 'Không thể kết nối máy chủ'
+      });
+    } finally {
+      setIsAdding(false);
+    }
+  };
 
   useEffect(() => {
     const loadProduct = async () => {
@@ -354,14 +386,15 @@ const ProductDetailPage = () => {
                   {/* Add to Cart button (Amber brand color match) */}
                   <button
                     type="button"
-                    disabled={isOutOfStock}
+                    disabled={isOutOfStock || isAdding}
+                    onClick={handleAddToCart}
                     className={`flex-1 h-12 inline-flex items-center justify-center gap-2 rounded-xl text-sm font-extrabold uppercase tracking-widest transition duration-300 ${
                       !isOutOfStock 
                         ? 'bg-amber-400 text-slate-950 hover:bg-amber-300 hover:scale-[1.02] shadow-lg shadow-amber-400/10 cursor-pointer' 
                         : 'bg-slate-800 text-slate-500 cursor-not-allowed border border-white/5'
                     }`}
                   >
-                    <ShoppingCartOutlined className="text-base" /> {isOutOfStock ? 'Hết hàng' : 'ADD TO CART'}
+                    <ShoppingCartOutlined className="text-base" /> {isAdding ? 'Đang thêm...' : isOutOfStock ? 'Hết hàng' : 'ADD TO CART'}
                   </button>
 
                   {/* Wishlist button */}

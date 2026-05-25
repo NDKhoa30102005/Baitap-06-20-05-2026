@@ -53,7 +53,8 @@ const loginService = async (email1, password) => {
     //create an access token
     const payload = {
       email: user.email,
-      name: user.name
+      name: user.name,
+      role: user.role
     }
 
     const access_token = jwt.sign(
@@ -68,7 +69,8 @@ const loginService = async (email1, password) => {
       access_token,
       user: {
         email: user.email,
-        name: user.name
+        name: user.name,
+        role: user.role
       }
     };
   } catch (error) {

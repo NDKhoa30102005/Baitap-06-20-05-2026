@@ -1,0 +1,88 @@
+import { useContext } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { AuthContext } from './context/auth.context';
+
+const navLinks = [
+  { label: 'Trang chủ', to: '/' },
+  { label: 'Sản phẩm mới', to: '/#new-arrivals' },
+  { label: 'Bán chạy', to: '/#best-sellers' }
+];
+
+const Navbar = () => {
+  const navigate = useNavigate();
+  const { auth, logout } = useContext(AuthContext);
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login', { replace: true });
+  };
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <div className="flex items-center justify-between gap-4">
+          <Link to="/" className="group flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-lg font-black text-slate-950 shadow-lg shadow-amber-500/20 transition-transform group-hover:scale-105">
+              M
+            </span>
+            <div>
+              <p className="text-xs uppercase tracking-[0.35em] text-amber-300">Menswear shop</p>
+              <h1 className="text-lg font-semibold text-white">Baitap3 Store</h1>
+            </div>
+          </Link>
+
+          <div className="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-xs text-emerald-200 lg:hidden">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            Member online
+          </div>
+        </div>
+
+        <nav className="flex flex-wrap items-center gap-2">
+          {navLinks.map((link) => (
+            <Link
+              key={link.label}
+              to={link.to}
+              className="rounded-full px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex flex-col gap-3 rounded-3xl border border-white/10 bg-white/5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          {auth.isAuthenticated ? (
+            <>
+              <div>
+                <p className="text-xs uppercase tracking-[0.28em] text-slate-400">Đang đăng nhập</p>
+                <p className="text-sm font-semibold text-white">{auth.user?.name || auth.user?.email || 'Member'}</p>
+                <p className="text-xs text-slate-400">Vai trò: {auth.user?.role || 'Member'}</p>
+              </div>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center justify-center rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-amber-300"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <div className="flex items-center gap-3">
+              <div>
+                <p className="text-xs uppercase tracking-[0.28em] text-slate-400">Khách ghé thăm</p>
+                <p className="text-sm font-semibold text-white">Đăng nhập để xem ưu đãi</p>
+              </div>
+              <Link
+                to="/login"
+                className="inline-flex items-center justify-center rounded-full border border-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
+              >
+                Login
+              </Link>
+            </div>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Navbar;

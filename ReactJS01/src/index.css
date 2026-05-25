@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Sora", "Trebuchet MS", sans-serif;
+  color: #e2e8f0;
+  background:
+    radial-gradient(circle at top left, rgba(251, 191, 36, 0.14), transparent 28%),
+    radial-gradient(circle at top right, rgba(34, 211, 238, 0.12), transparent 24%),
+    #020617;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(250, 204, 21, 0.12), transparent 24%),
+    radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.12), transparent 22%),
+    linear-gradient(180deg, #020617 0%, #0f172a 48%, #020617 100%);
+  color: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Swiper Custom styles */
+.product-detail-swiper {
+  --swiper-theme-color: #fbbf24; /* Amber-400 */
+  --swiper-navigation-size: 20px;
+}
+
+.product-detail-swiper .swiper-button-prev,
+.product-detail-swiper .swiper-button-next {
+  background-color: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  color: #fbbf24;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-detail-swiper .swiper-button-prev:hover,
+.product-detail-swiper .swiper-button-next:hover {
+  background-color: rgba(251, 191, 36, 0.2);
+  border-color: rgba(251, 191, 36, 0.8);
+  transform: scale(1.08);
+}
+
+.product-detail-swiper .swiper-button-prev::after,
+.product-detail-swiper .swiper-button-next::after {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.product-detail-swiper .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.35);
+  opacity: 1;
+  width: 8px;
+  height: 8px;
+  transition: all 0.2s ease;
+}
+
+.product-detail-swiper .swiper-pagination-bullet-active {
+  background: #fbbf24;
+  width: 24px;
+  border-radius: 4px;
+}

@@ -20,6 +20,14 @@ const getUserApi = () => {
   return instance.get("/v1/api/user")
 }
 
+const getProductsApi = (params = {}) => {
+  return instance.get('/v1/api/products', { params });
+}
+
+const getProductApi = (productId) => {
+  return instance.get(`/v1/api/products/${productId}`);
+}
+
 export {
-  createUserApi, loginApi, getUserApi
+  createUserApi, loginApi, getUserApi, getProductsApi, getProductApi
 }

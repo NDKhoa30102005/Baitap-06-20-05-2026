@@ -6,6 +6,8 @@ const apiRoutes = require('./routes/api');
 const connection = require('./config/database');
 const { getHomepage } = require('./controllers/homeController');
 const cors = require('cors');
+const { seedProductsIfEmpty } = require('./repositories/productRepository');
+const { seedUsersIfEmpty } = require('./repositories/userRepository');
 
 const app = express(); //cấu hình app là một express
 
@@ -30,6 +32,8 @@ app.use('/v1/api', apiRoutes);
   try {
     //kết nối database using mongoose
     await connection();
+    await seedUsersIfEmpty();
+    await seedProductsIfEmpty();
     //lắng nghe port trong env
     app.listen(port, () => {
       console.log(`Backend Nodejs App listening on port ${port}`)

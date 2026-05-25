@@ -1,5 +1,6 @@
 const express = require('express');
 const { createUser, handleLogin, getUser, getAccount } = require('../controllers/userController');
+const { getProducts, getProductById } = require('../controllers/productController');
 const auth = require('../middleware/auth');
 const delay = require('../middleware/delay');
 
@@ -16,5 +17,7 @@ routerAPI.post("/login", handleLogin);
 
 routerAPI.get("/user", getUser);
 routerAPI.get("/account", delay, getAccount);
+routerAPI.get("/products", getProducts);
+routerAPI.get("/products/:productId", getProductById);
 
 module.exports = routerAPI; //export default

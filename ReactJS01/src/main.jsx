@@ -1,7 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
-import './styles/global.css'
+import './index.css'
 
 import {
   createBrowserRouter,
@@ -12,16 +12,20 @@ import UserPage from './pages/user.jsx'
 import HomePage from './pages/home.jsx'
 import LoginPage from './pages/login.jsx'
 import { AuthWrapper } from './components/context/auth.context.jsx'
-import Layout from './components/layout/layout.jsx'
+import ProductDetailPage from './pages/ProductDetail.jsx'
 
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <Layout />,
+    element: <App />,
     children: [
       {
         index: true,
         element: <HomePage />
+      },
+      {
+        path: 'product/:productId',
+        element: <ProductDetailPage />
       },
       {
         path: 'user',

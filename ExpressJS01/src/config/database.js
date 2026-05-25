@@ -21,7 +21,9 @@ const dbState = [
 ];
 
 const connection = async () => {
-  await mongoose.connect(process.env.MONGO_DB_URL);
+  await mongoose.connect(process.env.MONGO_DB_URL, {
+    dbName: process.env.MONGO_DB_NAME || 'test'
+  });
   const state = Number(mongoose.connection.readyState);
   console.log(dbState.find(f => f.value === state).label, "to database"); // connected to db
 }
